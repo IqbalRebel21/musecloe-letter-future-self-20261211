@@ -28,6 +28,10 @@ LETTER = (
 
 
 def main() -> None:
+    # Self-check the gate before writing: the sealed scorer only accepts
+    # UTF-8 text of 1 to 500 characters, not only white space.
+    if not 1 <= len(LETTER) <= 500 or not LETTER.strip():
+        raise ValueError(f"letter must be 1-500 characters, got {len(LETTER)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(LETTER)
